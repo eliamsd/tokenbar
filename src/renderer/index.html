@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:"
+    />
+    <title>Tokenbar</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <section class="panel" id="panel" hidden>
+        <header class="panel-head">
+          <div>
+            <div class="eyebrow" id="periodLabel">Today</div>
+            <div class="big" id="periodTotal">—</div>
+            <div class="sub" id="periodExact"></div>
+          </div>
+          <label class="switch" title="Cache reads are cheap re-reads of context. They usually dominate the total.">
+            <input type="checkbox" id="cacheToggle" />
+            <span class="track"><span class="knob"></span></span>
+            <span class="switch-label">Count cache reads</span>
+          </label>
+        </header>
+
+        <div class="breakdown" id="breakdown"></div>
+
+        <div class="chart-head">
+          <div class="seg" role="tablist">
+            <button data-range="24h" class="on">Last 24h</button>
+            <button data-range="7d">Last 7 days</button>
+          </div>
+          <div class="chart-peak" id="chartPeak"></div>
+        </div>
+        <div class="chart" id="chart"></div>
+        <div class="axis" id="axis"></div>
+
+        <footer class="meta" id="meta">Scanning Claude Code logs…</footer>
+      </section>
+
+      <div class="bar" id="bar">
+        <div class="grip" title="Drag to move · right-click for options">
+          <span class="dot" id="liveDot"></span>
+        </div>
+        <button class="cell" data-period="hour"><span class="k">1H</span><span class="v" id="v-hour">—</span></button>
+        <button class="cell" data-period="today"><span class="k">TODAY</span><span class="v" id="v-today">—</span></button>
+        <button class="cell" data-period="week"><span class="k">WEEK</span><span class="v" id="v-week">—</span></button>
+        <button class="cell" data-period="allTime"><span class="k">ALL TIME</span><span class="v" id="v-allTime">—</span></button>
+        <button class="chev" id="chev" title="Details"><svg viewBox="0 0 16 16" width="14" height="14"><path id="chevPath" d="M4 10l4-4 4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+    </div>
+    <script src="renderer.js"></script>
+  </body>
+</html>

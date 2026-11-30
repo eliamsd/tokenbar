@@ -1,0 +1,74 @@
+{
+  "name": "tokenbar",
+  "version": "0.1.0",
+  "description": "A tiny always-on-top widget that shows your Claude Code token usage: last hour, today, this week, and all time.",
+  "main": "src/main.js",
+  "bin": {
+    "tokenbar": "bin/cli.js"
+  },
+  "scripts": {
+    "start": "electron .",
+    "cli": "node bin/cli.js",
+    "test": "node --test test/*.test.js",
+    "dist": "electron-builder",
+    "dist:mac": "electron-builder --mac",
+    "dist:win": "electron-builder --win",
+    "dist:linux": "electron-builder --linux"
+  },
+  "keywords": [
+    "claude",
+    "claude-code",
+    "tokens",
+    "usage",
+    "widget",
+    "electron"
+  ],
+  "author": "Eliam Udani <eliambuilds@gmail.com>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/eliamsd/tokenbar.git"
+  },
+  "build": {
+    "appId": "com.eliamsd.tokenbar",
+    "productName": "Tokenbar",
+    "files": [
+      "src/**",
+      "assets/**",
+      "package.json"
+    ],
+    "directories": {
+      "buildResources": "build"
+    },
+    "mac": {
+      "category": "public.app-category.developer-tools",
+      "target": [
+        "dmg",
+        "zip"
+      ],
+      "extendInfo": {
+        "LSUIElement": true
+      }
+    },
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    },
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "category": "Development"
+    },
+    "publish": {
+      "provider": "github"
+    }
+  },
+  "devDependencies": {
+    "electron": "^45.5.0",
+    "electron-builder": "^26.18.0"
+  }
+}
