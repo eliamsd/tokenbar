@@ -69,7 +69,10 @@
     const period = settings.period || 'today';
 
     for (const p of ['hour', 'today', 'week', 'allTime']) {
-      $(`v-${p}`).textContent = s.ready ? fmt(total(s[p], cr)) : '–';
+      const v = total(s[p], cr);
+      const node = $(`v-${p}`);
+      node.textContent = s.ready ? fmt(v) : '–';
+      node.parentElement.title = `${Math.round(v).toLocaleString()} tokens`;
     }
     bars($('spark'), s.hourly.map((b) => total(b, cr)));
 
