@@ -10,45 +10,46 @@
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <div class="shell">
+    <div class="surface" id="surface">
       <section class="panel" id="panel" hidden>
-        <header class="panel-head">
-          <div>
-            <div class="eyebrow" id="periodLabel">Today</div>
-            <div class="big" id="periodTotal">—</div>
-            <div class="sub" id="periodExact"></div>
-          </div>
-          <label class="switch" title="Cache reads are cheap re-reads of context. They usually dominate the total.">
+        <div class="row">
+          <nav class="tabs" id="periods" aria-label="Period">
+            <button data-period="hour">Hour</button>
+            <button data-period="today">Today</button>
+            <button data-period="week">Week</button>
+            <button data-period="allTime">All time</button>
+          </nav>
+          <label class="check" title="Cache reads are the conversation being re-read each turn. They're usually most of the total.">
             <input type="checkbox" id="cacheToggle" />
-            <span class="track"><span class="knob"></span></span>
-            <span class="switch-label">Count cache reads</span>
+            Count cache reads
           </label>
-        </header>
-
-        <div class="breakdown" id="breakdown"></div>
-
-        <div class="chart-head">
-          <div class="seg" role="tablist">
-            <button data-range="24h" class="on">Last 24h</button>
-            <button data-range="7d">Last 7 days</button>
-          </div>
-          <div class="chart-peak" id="chartPeak"></div>
         </div>
+
+        <div class="total"><span id="periodTotal">0</span><span class="unit">tokens</span></div>
+
+        <dl class="kinds" id="kinds"></dl>
+
         <div class="chart" id="chart"></div>
         <div class="axis" id="axis"></div>
 
-        <footer class="meta" id="meta">Scanning Claude Code logs…</footer>
+        <div class="row foot">
+          <p id="foot"></p>
+          <nav class="tabs small" id="ranges" aria-label="Chart range">
+            <button data-range="24h">24 hours</button>
+            <button data-range="7d">7 days</button>
+          </nav>
+        </div>
       </section>
 
       <div class="bar" id="bar">
-        <div class="grip" title="Drag to move · right-click for options">
-          <span class="dot" id="liveDot"></span>
-        </div>
-        <button class="cell" data-period="hour"><span class="k">1H</span><span class="v" id="v-hour">—</span></button>
-        <button class="cell" data-period="today"><span class="k">TODAY</span><span class="v" id="v-today">—</span></button>
-        <button class="cell" data-period="week"><span class="k">WEEK</span><span class="v" id="v-week">—</span></button>
-        <button class="cell" data-period="allTime"><span class="k">ALL TIME</span><span class="v" id="v-allTime">—</span></button>
-        <button class="chev" id="chev" title="Details"><svg viewBox="0 0 16 16" width="14" height="14"><path id="chevPath" d="M4 10l4-4 4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="stat lead"><span class="n" id="v-today">–</span><span class="l">today</span></div>
+        <div class="spark" id="spark" aria-hidden="true"></div>
+        <div class="stat"><span class="n" id="v-hour">–</span><span class="l">past hour</span></div>
+        <div class="stat"><span class="n" id="v-week">–</span><span class="l">this week</span></div>
+        <div class="stat"><span class="n" id="v-allTime">–</span><span class="l">all time</span></div>
+        <button class="toggle" id="toggle" aria-label="Show details" aria-expanded="false">
+          <svg viewBox="0 0 12 12" width="12" height="12"><path id="chevPath" d="M3 7.5l3-3 3 3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
       </div>
     </div>
     <script src="renderer.js"></script>

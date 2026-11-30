@@ -14,9 +14,9 @@ const path = require('path');
 const fs = require('fs');
 const { UsageTracker } = require('./usage');
 
-const WIDTH = 560;
-const BAR_H = 48;
-const PANEL_H = 292; // includes the 6px gap above the bar
+const WIDTH = 540;
+const BAR_H = 40;
+const PANEL_H = 236;
 const MARGIN = 10;
 const POLL_MS = 5_000;
 const TOGGLE_SHORTCUT = 'CommandOrControl+Shift+U';
@@ -132,6 +132,12 @@ function createWindow() {
     return { action: 'deny' };
   });
   win.webContents.on('will-navigate', (e) => e.preventDefault());
+
+  // Windows: right-clicking a drag region opens the system menu; show ours instead.
+  win.on('system-context-menu', (e) => {
+    e.preventDefault();
+    buildMenu().popup({ window: win });
+  });
 
   win.on('closed', () => (win = null));
 }

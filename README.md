@@ -6,7 +6,8 @@ A tiny always-on-top bar for the bottom of your screen that shows how many token
 
 - **No login, no API key.** It reads the usage logs Claude Code already writes on your machine. Install it and it picks up your account's usage on that machine.
 - **Nothing leaves your computer.** No network calls, no telemetry.
-- **Live.** Updates every 5 seconds. The dot pulses while tokens are flowing.
+- **Live.** Updates every 5 seconds, with a 24-hour activity strip right in the bar.
+- **Fits in.** Uses your system font and follows your light or dark theme.
 - **Cheap to run.** Log files are read incrementally, so even gigabytes of history only get parsed once.
 - **Mac, Windows, and Linux.**
 
@@ -36,9 +37,8 @@ npm start
 
 | Action | What happens |
 | --- | --- |
-| Click a number | Opens the detail panel for that period (input / output / cache breakdown + chart) |
-| Click `⌃` | Expand / collapse |
-| Drag the left handle | Move the bar anywhere. It remembers where you put it |
+| Click `⌃` | Open the details: pick a period, see input / output / cache figures and a 24-hour or 7-day chart |
+| Drag the bar | Move it anywhere. It remembers where you put it |
 | Right-click the bar / tray icon | Options: count cache reads, week start day, launch at login, reset position, quit |
 | `Ctrl/Cmd + Shift + U` | Show / hide |
 
