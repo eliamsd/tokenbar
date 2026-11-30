@@ -1,6 +1,6 @@
 {
   "name": "tokenbar",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "A tiny always-on-top widget that shows your Claude Code token usage: last hour, today, this week, and all time.",
   "main": "src/main.js",
   "bin": {
